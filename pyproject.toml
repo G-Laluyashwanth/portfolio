@@ -17,3 +17,6 @@ package = false
 
 [tool.vercel]
 entrypoint = "config.wsgi:application"
+
+[tool.vercel.scripts]
+build = 'DATABASE_URL="$DATABASE_URL_UNPOOLED" python manage.py migrate --noinput'
