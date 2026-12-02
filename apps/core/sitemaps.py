@@ -2,8 +2,6 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from apps.projects.models import Project
-from .models import Post
 
 
 class StaticViewSitemap(Sitemap):
@@ -22,6 +20,8 @@ class ProjectSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
+        from apps.projects.models import Project
+
         return Project.objects.filter(is_published=True)
 
     def lastmod(self, obj):
@@ -33,6 +33,8 @@ class PostSitemap(Sitemap):
     priority = 0.6
 
     def items(self):
+        from apps.core.models import Post
+
         # Only internal posts - external ones live on other domains.
         return Post.objects.filter(is_published=True, external_url='')
 

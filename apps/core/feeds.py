@@ -5,11 +5,12 @@ from django.contrib.syndication.views import Feed
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import Post, SiteSettings
 
 
 class LatestPostsFeed(Feed):
     def title(self):
+        from .models import SiteSettings
+
         return f'{SiteSettings.load().site_name} - Writing'
 
     def description(self):
@@ -19,6 +20,8 @@ class LatestPostsFeed(Feed):
         return reverse('core:home')
 
     def items(self):
+        from .models import Post
+
         return Post.objects.filter(is_published=True)[:20]
 
     def item_title(self, item):
