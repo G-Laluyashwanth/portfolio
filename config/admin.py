@@ -1,7 +1,5 @@
 """Unfold admin branding, sidebar navigation, and dashboard callbacks."""
 
-from django.urls import reverse_lazy
-
 
 def environment_callback(request):
     from django.conf import settings
@@ -34,7 +32,7 @@ UNFOLD_SIDEBAR = [
         'title': 'Overview',
         'separator': True,
         'items': [
-            _nav_item('Dashboard', 'dashboard', reverse_lazy('admin:index')),
+            _nav_item('Dashboard', 'dashboard', '/admin/'),
             _nav_item('View site', 'public', '/'),
         ],
     },
@@ -42,27 +40,27 @@ UNFOLD_SIDEBAR = [
         'title': 'Site',
         'collapsible': True,
         'items': [
-            _nav_item('Site settings', 'settings', reverse_lazy('admin:core_sitesettings_change', args=[1])),
-            _nav_item('Hero section', 'home', reverse_lazy('admin:core_herosection_changelist')),
+            _nav_item('Site settings', 'settings', '/admin/core/sitesettings/1/change/'),
+            _nav_item('Hero section', 'home', '/admin/core/herosection/'),
         ],
     },
     {
         'title': 'Portfolio',
         'collapsible': True,
         'items': [
-            _nav_item('Projects', 'work', reverse_lazy('admin:projects_project_changelist')),
-            _nav_item('Tech stack', 'code', reverse_lazy('admin:projects_techstack_changelist')),
-            _nav_item('Writing', 'edit_note', reverse_lazy('admin:core_post_changelist')),
+            _nav_item('Projects', 'work', '/admin/projects/project/'),
+            _nav_item('Tech stack', 'code', '/admin/projects/techstack/'),
+            _nav_item('Writing', 'edit_note', '/admin/core/post/'),
         ],
     },
     {
         'title': 'Profile',
         'collapsible': True,
         'items': [
-            _nav_item('Experience', 'business_center', reverse_lazy('admin:experience_experience_changelist')),
-            _nav_item('Education', 'school', reverse_lazy('admin:experience_education_changelist')),
-            _nav_item('Skill categories', 'category', reverse_lazy('admin:skills_skillcategory_changelist')),
-            _nav_item('Skills', 'psychology', reverse_lazy('admin:skills_skill_changelist')),
+            _nav_item('Experience', 'business_center', '/admin/experience/experience/'),
+            _nav_item('Education', 'school', '/admin/experience/education/'),
+            _nav_item('Skill categories', 'category', '/admin/skills/skillcategory/'),
+            _nav_item('Skills', 'psychology', '/admin/skills/skill/'),
         ],
     },
 ]
